@@ -1,31 +1,23 @@
-import express from 'express';
-import cors from 'cors';
+
 import dotenv from 'dotenv';
+import app from './app';
+import { testDatabaseConnection } from './config/database';
 
 dotenv.config();
 
-const app = express();
 const PORT = Number(process.env.PORT || 3001);
 
-app.use(cors({
-  origin: [
-    'http://localhost:5173',
-    'http://localhost:5174'
-  ]
-}));
+async function startServer() {
+  try {
+    await testDatabaseConnection();
 
-app.use(express.json());
+    app.listen(PORT, () => {
+      console.log(`Сервер TeamUp запущен на порту ${PORT}`);
+    });
+  } catch (error) {
+    console.error('Ошибка запуска сервера:', error);
+    process.exit(1);
+  }
+}
 
-app.get('/api/health', (_req, res) => {
-  res.json({
-    status: 'ok',
-    project: 'TeamUp',
-    message: 'Сервер успешно работает'
-  });
-});
-
-app.listen(PORT, '127.0.0.1', () => {
-  console.log(
-    `TeamUp API: http://localhost:${PORT}`
-  );
-});
+startServer();
