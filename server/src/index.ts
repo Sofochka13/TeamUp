@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { pool, testDatabaseConnection } from './config/database';
 import databaseRoutes from './routes/database.routes';
 import projectsRouter from './routes/projects.routes';
+import applicationsRoutes from './routes/applications.routes';
 
 dotenv.config();
 
@@ -20,6 +21,7 @@ app.use(cors({
 app.use(express.json());
 app.use('/api/db', databaseRoutes);
 app.use('/api/projects', projectsRouter);
+app.use('/api/applications', applicationsRoutes);
 
 app.get('/api/health', (_req, res) => {
   res.json({
